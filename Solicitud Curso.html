@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Curso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header, footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        div {           
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        input[type="file"],
+        input[type="range"] {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            box-sizing: border-box;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            width: 48%;
+            padding: 8px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Formulario de Solicitud</h1>
+    </header>
+
+    <div>
+        
+        <form action="formulario.html" method="get" enctype="multipart/form-data">
+            <h1>Solicitud de Curso</h1>
+            
+            <fieldset>
+                <h2>Datos Personales</h2>
+                <label for="nombre">Nombre completo: <span class="required">*</span></label>
+                <input type="text" id="nombre" name="nombre" required >
+
+                <label for="email">Correo electrónico: <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="text" id="telefono" name="telefono">
+
+                <input type="hidden" name="id_usuario" value="12345">
+            </fieldset>
+
+            <fieldset>
+                <h2>Información del Curso</h2>
+                <label for="fecha">Fecha de inicio: <span class="required">*</span></label>
+                <input type="date" id="fecha" name="fecha" required >
+
+                <label for="numero">Número de personas del grupo:</label>
+                <input type="number" id="numero" name="numero" min="1" max="50" value="1">
+
+                <label>Horario preferido:</label>
+                <label><input type="radio" name="horario" value="mañana" required checked> Mañana</label>
+                <label><input type="radio" name="horario" value="mediodía"> Mediodía</label>
+                <label><input type="radio" name="horario" value="tarde"> Tarde</label>
+
+                <label>¿Necesita guía?</label>
+                <label><input type="checkbox" name="guia" value="sí"> Sí</label>
+                <label><input type="checkbox" name="guia" value="no"> No</label>
+
+                <label for="nivel">Nivel de experiencia (0-10):</label>
+                <input type="range" id="nivel" name="nivel" min="0" max="10" value="5">
+
+                <label for="documento">Adjuntar documento:</label>
+                <input type="file" id="documento" name="documento">
+            </fieldset>
+
+            <div class="button-group">
+                <button type="submit">Enviar</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <p>Empresa LM  | Tel: 612 345 678 | Email: empresa@gmail.com</p>
+    </footer>
+</body>
+</html>
